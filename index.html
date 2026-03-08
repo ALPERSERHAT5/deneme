@@ -1,0 +1,588 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İngilizce Kelime Öğrenme</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #4158D0, #C850C0, #FFCC70);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .game-container {
+            width: 900px;
+            background: white;
+            border-radius: 40px;
+            padding: 30px;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #1e2b3c;
+            font-size: 2.5em;
+            font-weight: 700;
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            background: linear-gradient(145deg, #2c3e50, #1e2b3c);
+            padding: 20px;
+            border-radius: 25px;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: #f1c40f;
+        }
+
+        .question-card {
+            background: linear-gradient(145deg, #f8faff, #ffffff);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .english-word {
+            font-size: 4em;
+            font-weight: 800;
+            color: #1e2b3c;
+            text-align: center;
+            margin-bottom: 20px;
+            word-break: break-word;
+        }
+
+        .turkish-answer {
+            font-size: 2em;
+            font-weight: 700;
+            color: #27ae60;
+            text-align: center;
+            padding: 15px;
+            background: #d4edda;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            display: none;
+            word-break: break-word;
+        }
+
+        .show-answer-btn {
+            background: #3498db;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: 600;
+            width: 100%;
+            margin-bottom: 20px;
+            transition: 0.2s;
+        }
+
+        .show-answer-btn:hover {
+            background: #2980b9;
+            transform: scale(1.02);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .option-btn {
+            padding: 20px;
+            background: white;
+            border: 3px solid #e0e0e0;
+            border-radius: 20px;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 600;
+            color: #1e2b3c;
+            word-break: break-word;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: #667eea;
+            transform: scale(1.02);
+            background: #f0f3ff;
+        }
+
+        .option-btn.correct {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+
+        .option-btn.wrong {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+
+        .next-btn {
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.3em;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.2s;
+        }
+
+        .next-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            margin-top: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .word-count {
+            text-align: center;
+            margin-top: 10px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .reset-btn {
+            background: #e74c3c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: #c0392b;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1><i class="fas fa-graduation-cap"></i> İngilizce Kelime Öğrenme</h1>
+            <p>Tüm kelimeler senin verdiğin listeden! 📚</p>
+        </div>
+
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-label"><i class="fas fa-check-circle"></i> Doğru</div>
+                <div class="stat-value" id="correctCount">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label"><i class="fas fa-times-circle"></i> Yanlış</div>
+                <div class="stat-value" id="wrongCount">0</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-label"><i class="fas fa-star"></i> Başarı</div>
+                <div class="stat-value" id="successRate">0%</div>
+            </div>
+        </div>
+
+        <div class="question-card">
+            <div class="english-word" id="englishWord">block of flats</div>
+            <div class="turkish-answer" id="turkishAnswer">apartman</div>
+
+            <button class="show-answer-btn" onclick="showTurkishAnswer()">
+                <i class="fas fa-eye"></i> Cevabı Göster
+            </button>
+
+            <div class="options-grid" id="optionsGrid"></div>
+
+            <button class="next-btn" onclick="nextQuestion()">
+                <i class="fas fa-arrow-right"></i> Sonraki Soru
+            </button>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="word-count" id="wordCount">Kelime 1 / 159</div>
+        </div>
+
+        <div class="footer">
+            <div>
+                <i class="fas fa-info-circle" style="color: #667eea;"></i>
+                <span style="color: #666; margin-left: 5px;">Toplam 159 kelime</span>
+            </div>
+            <button class="reset-btn" onclick="resetGame()">
+                <i class="fas fa-redo-alt"></i> Sıfırla
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // SADECE SENİN VERDİĞİN KELİMELER - EKSİKSİZ LİSTE
+        const vocabulary = [
+            // Types of Houses - Ev Tipleri
+            { english: "block of flats", turkish: "apartman" },
+            { english: "bungalow", turkish: "tek katlı ev" },
+            { english: "cottage", turkish: "kır evi" },
+            { english: "detached house", turkish: "müstakil ev" },
+            { english: "penthouse", turkish: "çatı katı dairesi" },
+            { english: "semi-detached house", turkish: "bitişik nizam ev" },
+            { english: "stone cottage", turkish: "taş kır evi" },
+            { english: "terraced house", turkish: "sıralı ev" },
+
+            // Parts of the House - Evin Bölümleri
+            { english: "balcony", turkish: "balkon" },
+            { english: "bathroom", turkish: "banyo" },
+            { english: "bedroom", turkish: "yatak odası" },
+            { english: "ceiling", turkish: "tavan" },
+            { english: "corridor", turkish: "koridor" },
+            { english: "dining room", turkish: "yemek odası" },
+            { english: "downstairs", turkish: "alt kat" },
+            { english: "garage", turkish: "garaj" },
+            { english: "kitchen", turkish: "mutfak" },
+            { english: "roof", turkish: "çatı" },
+            { english: "sitting room", turkish: "oturma odası" },
+            { english: "terrace", turkish: "teras" },
+            { english: "upstairs", turkish: "üst kat" },
+            { english: "utility room", turkish: "çamaşır odası" },
+
+            // Furniture and Appliances - Mobilya ve Ev Aletleri
+            { english: "iron", turkish: "ütü" },
+            { english: "lamp", turkish: "lamba" },
+            { english: "mirror", turkish: "ayna" },
+            { english: "oven", turkish: "fırın" },
+            { english: "pillow", turkish: "yastık" },
+            { english: "rug", turkish: "kilim" },
+            { english: "smart windows", turkish: "akıllı camlar" },
+            { english: "sofa", turkish: "kanepe" },
+            { english: "wardrobe", turkish: "gardırop" },
+            { english: "washing machine", turkish: "çamaşır makinesi" },
+
+            // Activities in the House - Evdeki Aktiviteler
+            { english: "arrange", turkish: "düzenlemek" },
+            { english: "brush", turkish: "fırçalamak" },
+            { english: "do the laundry", turkish: "çamaşır yıkamak" },
+            { english: "hoover the carpet", turkish: "halıyı süpürmek" },
+            { english: "host", turkish: "misafir ağırlamak" },
+            { english: "make the bed", turkish: "yatağı düzeltmek" },
+            { english: "participate", turkish: "katılmak" },
+            { english: "prepare the table", turkish: "masayı hazırlamak" },
+            { english: "relax", turkish: "dinlenmek" },
+            { english: "take care of", turkish: "ilgilenmek" },
+            { english: "tidy up", turkish: "toparlamak" },
+            { english: "wash the dishes", turkish: "bulaşıkları yıkamak" },
+            { english: "watch TV", turkish: "televizyon izlemek" },
+
+            // Other Words - Diğer Kelimeler
+            { english: "abroad", turkish: "yurt dışı" },
+            { english: "aesthetic", turkish: "estetik" },
+            { english: "amazing", turkish: "harika" },
+            { english: "architecture", turkish: "mimari" },
+            { english: "artificial intelligence", turkish: "yapay zekâ" },
+            { english: "awareness", turkish: "farkındalık" },
+            { english: "budget", turkish: "bütçe" },
+            { english: "city life", turkish: "şehir hayatı" },
+            { english: "clean", turkish: "temiz" },
+            { english: "climate", turkish: "iklim" },
+            { english: "climate change", turkish: "iklim değişikliği" },
+            { english: "comfortable", turkish: "rahat" },
+            { english: "common", turkish: "ortak" },
+            { english: "compare", turkish: "karşılaştırmak" },
+            { english: "congrats", turkish: "tebrikler" },
+            { english: "consider", turkish: "düşünmek" },
+            { english: "contribute", turkish: "katkı sağlamak" },
+            { english: "cooling", turkish: "soğutma" },
+            { english: "cost", turkish: "maliyet" },
+            { english: "cosy", turkish: "samimi" },
+            { english: "countryside", turkish: "kırsal bölge" },
+            { english: "crowded", turkish: "kalabalık" },
+            { english: "cube", turkish: "küp" },
+            { english: "cultural", turkish: "kültürel" },
+            { english: "cultural heritage", turkish: "kültürel miras" },
+            { english: "decade", turkish: "on yıl" },
+            { english: "defend", turkish: "savunmak" },
+            { english: "disappointed", turkish: "hayal kırıklığına uğramış" },
+            { english: "education", turkish: "eğitim" },
+            { english: "educational", turkish: "eğitsel" },
+            { english: "elegant", turkish: "zarif" },
+            { english: "energy-efficient", turkish: "enerji verimli" },
+            { english: "environment", turkish: "çevre" },
+            { english: "equal", turkish: "eşit" },
+            { english: "evil eye away", turkish: "nazar boncuğu" },
+            { english: "facilities", turkish: "tesisler" },
+            { english: "fashion", turkish: "moda" },
+            { english: "five-storey", turkish: "beş katlı" },
+            { english: "for instance", turkish: "örneğin" },
+            { english: "furnished", turkish: "döşenmiş" },
+            { english: "garden", turkish: "bahçe" },
+            { english: "generation", turkish: "nesil" },
+            { english: "global problem", turkish: "küresel sorun" },
+            { english: "habit", turkish: "alışkanlık" },
+            { english: "harmonious", turkish: "uyumlu" },
+            { english: "heating", turkish: "ısıtma" },
+            { english: "high-storey", turkish: "çok katlı" },
+            { english: "historical", turkish: "tarihi" },
+            { english: "house-warming party", turkish: "eve taşınma partisi" },
+            { english: "improve", turkish: "geliştirmek" },
+            { english: "in particular", turkish: "özellikle" },
+            { english: "increase", turkish: "artmak" },
+            { english: "indoor", turkish: "kapalı alan" },
+            { english: "insect", turkish: "böcek" },
+            { english: "interior", turkish: "iç kısım" },
+            { english: "keep up with", turkish: "ayak uydurmak" },
+            { english: "lighting", turkish: "aydınlatma" },
+            { english: "looking forward", turkish: "dört gözle beklemek" },
+            { english: "national grid", turkish: "ulusal elektrik ağı" },
+            { english: "neighbourhood", turkish: "mahalle" },
+            { english: "north-western", turkish: "kuzeybatı" },
+            { english: "population", turkish: "nüfus" },
+            { english: "previous", turkish: "önceki" },
+            { english: "primarily", turkish: "öncelikle" },
+            { english: "privacy", turkish: "mahremiyet" },
+            { english: "protect", turkish: "korumak" },
+            { english: "public transport", turkish: "toplu taşıma" },
+            { english: "reflect", turkish: "yansıtmak" },
+            { english: "relaxation", turkish: "rahatlama" },
+            { english: "renewable", turkish: "yenilenebilir" },
+            { english: "rent", turkish: "kira" },
+            { english: "resident", turkish: "sakin" },
+            { english: "resources", turkish: "kaynaklar" },
+            { english: "respect", turkish: "saygı" },
+            { english: "rest", turkish: "dinlenme" },
+            { english: "row", turkish: "sıra" },
+            { english: "save energy", turkish: "enerji tasarrufu yapmak" },
+            { english: "serious", turkish: "ciddi" },
+            { english: "shelter", turkish: "barınak" },
+            { english: "societal", turkish: "toplumsal" },
+            { english: "solar panels", turkish: "güneş panelleri" },
+            { english: "solution", turkish: "çözüm" },
+            { english: "spacious", turkish: "geniş" },
+            { english: "spiritual", turkish: "manevi" },
+            { english: "storage", turkish: "depolama alanı" },
+            { english: "structure", turkish: "yapı" },
+            { english: "stylish", turkish: "şık" },
+            { english: "sunlight", turkish: "güneş ışığı" },
+            { english: "therefore", turkish: "bu yüzden" },
+            { english: "unique", turkish: "eşsiz" },
+            { english: "unity", turkish: "birlik" },
+            { english: "value", turkish: "değer" },
+            { english: "vivid view", turkish: "canlı manzara" },
+            { english: "water pollution", turkish: "su kirliliği" },
+            { english: "weather condition", turkish: "hava durumu" },
+            { english: "whitewashed", turkish: "beyaz badanalı" },
+            { english: "wind", turkish: "rüzgar" },
+            { english: "wisely", turkish: "akıllıca" },
+            { english: "wooden", turkish: "ahşap" },
+            { english: "woodland", turkish: "ormanlık alan" },
+            { english: "world heritage", turkish: "dünya mirası" }
+        ];
+
+        // Oyun değişkenleri
+        let currentQuestion = null;
+        let correctCount = 0;
+        let wrongCount = 0;
+        let answeredQuestions = new Set();
+        let currentOptions = [];
+
+        // Sayfa yüklendiğinde ilk soruyu göster
+        window.onload = function () {
+            nextQuestion();
+        };
+
+        // Rastgele soru seç
+        function selectRandomQuestion() {
+            const availableIndices = vocabulary.map((_, index) => index)
+                .filter(index => !answeredQuestions.has(index));
+
+            if (availableIndices.length === 0) {
+                // Tüm sorular cevaplandıysa, set'i sıfırla
+                answeredQuestions.clear();
+                return vocabulary[Math.floor(Math.random() * vocabulary.length)];
+            }
+
+            const randomIndex = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+            return vocabulary[randomIndex];
+        }
+
+        // Sonraki soru
+        function nextQuestion() {
+            currentQuestion = selectRandomQuestion();
+
+            document.getElementById('englishWord').textContent = currentQuestion.english;
+            document.getElementById('turkishAnswer').textContent = currentQuestion.turkish;
+            document.getElementById('turkishAnswer').style.display = 'none';
+
+            createOptions(currentQuestion);
+            updateProgress();
+        }
+
+        // Şıkları oluştur
+        function createOptions(correctQuestion) {
+            const options = [correctQuestion.turkish];
+
+            while (options.length < 4) {
+                const randomIndex = Math.floor(Math.random() * vocabulary.length);
+                const randomTurkish = vocabulary[randomIndex].turkish;
+                if (!options.includes(randomTurkish)) {
+                    options.push(randomTurkish);
+                }
+            }
+
+            // Şıkları karıştır
+            for (let i = options.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [options[i], options[j]] = [options[j], options[i]];
+            }
+
+            currentOptions = options;
+
+            const grid = document.getElementById('optionsGrid');
+            grid.innerHTML = '';
+
+            options.forEach(option => {
+                const button = document.createElement('button');
+                button.className = 'option-btn';
+                button.textContent = option;
+                button.onclick = () => checkAnswer(option, correctQuestion.turkish);
+                grid.appendChild(button);
+            });
+        }
+
+        // Cevabı kontrol et
+        function checkAnswer(selected, correct) {
+            const buttons = document.querySelectorAll('.option-btn');
+            buttons.forEach(btn => btn.disabled = true);
+
+            // Soruyu cevaplandı olarak işaretle
+            const questionIndex = vocabulary.findIndex(q => q.english === currentQuestion.english);
+            answeredQuestions.add(questionIndex);
+
+            if (selected === correct) {
+                correctCount++;
+                document.getElementById('correctCount').textContent = correctCount;
+            } else {
+                wrongCount++;
+                document.getElementById('wrongCount').textContent = wrongCount;
+                document.getElementById('turkishAnswer').style.display = 'block';
+            }
+
+            // Şıkları renklendir
+            buttons.forEach(btn => {
+                if (btn.textContent === correct) {
+                    btn.classList.add('correct');
+                } else if (btn.textContent === selected && selected !== correct) {
+                    btn.classList.add('wrong');
+                }
+            });
+
+            updateSuccessRate();
+        }
+
+        // Türkçe cevabı göster
+        function showTurkishAnswer() {
+            document.getElementById('turkishAnswer').style.display = 'block';
+        }
+
+        // Başarı oranını güncelle
+        function updateSuccessRate() {
+            const total = correctCount + wrongCount;
+            const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+            document.getElementById('successRate').textContent = rate + '%';
+        }
+
+        // İlerlemeyi güncelle
+        function updateProgress() {
+            const totalWords = vocabulary.length;
+            const answered = answeredQuestions.size;
+            const percentage = (answered / totalWords) * 100;
+
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('wordCount').textContent =
+                `Kelime ${answered + 1} / ${totalWords}`;
+        }
+
+        // Oyunu sıfırla
+        function resetGame() {
+            correctCount = 0;
+            wrongCount = 0;
+            answeredQuestions.clear();
+
+            document.getElementById('correctCount').textContent = '0';
+            document.getElementById('wrongCount').textContent = '0';
+            document.getElementById('successRate').textContent = '0%';
+
+            nextQuestion();
+        }
+    </script>
+</body>
+
+</html>
